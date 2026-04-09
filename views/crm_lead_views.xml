@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ -->
+    <!-- Form view: badge in the button box                           -->
+    <!-- ============================================================ -->
+    <record id="crm_lead_view_form_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.form.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="has_unanswered_message" invisible="1"/>
+                <div class="oe_stat_button o_not_clickable"
+                     icon="fa-comment-o"
+                     invisible="not has_unanswered_message">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text text-danger fw-bold">Unanswered</span>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Search view (Opportunities): add filter                      -->
+    <!-- ============================================================ -->
+    <record id="view_crm_case_opportunities_filter_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunity.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='message_needaction']" position="after">
+                <filter string="Unanswered Messages"
+                        name="unanswered_messages"
+                        domain="[('has_unanswered_message', '=', True)]"
+                        help="Leads where the last chatter message is from an external contact"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Search view (Leads): add filter                              -->
+    <!-- ============================================================ -->
+    <record id="view_crm_case_leads_filter_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.search.lead.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='lost']" position="before">
+                <filter string="Unanswered Messages"
+                        name="unanswered_messages"
+                        domain="[('has_unanswered_message', '=', True)]"
+                        help="Leads where the last chatter message is from an external contact"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- List view (Opportunities): add optional column               -->
+    <!-- ============================================================ -->
+    <record id="crm_case_tree_view_oppor_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.list.opportunity.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="has_unanswered_message" optional="show"
+                       string="Unanswered" widget="boolean"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- List view (Leads): add optional column                       -->
+    <!-- ============================================================ -->
+    <record id="crm_case_tree_view_leads_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.list.lead.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='priority']" position="after">
+                <field name="has_unanswered_message" optional="show"
+                       string="Unanswered" widget="boolean"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Kanban view: visual indicator for unanswered messages        -->
+    <!-- ============================================================ -->
+    <record id="crm_case_kanban_view_leads_inherit_unanswered" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.unanswered</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="has_unanswered_message"/>
+            </xpath>
+            <xpath expr="//field[@name='activity_ids']" position="before">
+                <span class="badge text-bg-danger me-1"
+                      invisible="not has_unanswered_message"
+                      title="Customer message without reply">
+                    <i class="fa fa-comment"/> Unanswered
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
